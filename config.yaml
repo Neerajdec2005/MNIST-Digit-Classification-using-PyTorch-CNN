@@ -2,7 +2,7 @@ paths:
   base_path: '/kaggle/input/datasets/hojjatk/mnist-dataset'
 
 hyperparameters:
-  learning_rate: 0.001
-  batch_size:64
-  epochs: 5
+  learning_rate: 0.0003
+  batch_size: 512
+  epochs: 100
 

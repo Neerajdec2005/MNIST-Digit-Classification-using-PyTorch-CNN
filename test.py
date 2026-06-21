@@ -1,12 +1,11 @@
 import os
 import yaml
+import sys
 import torch
 from torch.utils.data import DataLoader
-
 from dataset import kaggleMNISTDataset
 from model import SimpleCNN
-
-with open("config.yaml", "r") as f:
+with open("/kaggle/input/datasets/neeraj044/DM/config.yaml", "r") as f:
     config = yaml.safe_load(f)
 
 BASE_PATH = config['paths']['base_path']
@@ -23,7 +22,7 @@ test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False)
 
 model = SimpleCNN().to(device)
 
-model.load_state_dict(torch.load("mnist_model.pth", map_location=device))
+model.load_state_dict(torch.load("/kaggle/working/cnn_model_digits.pth", map_location=device))
 
 model.eval() 
 
